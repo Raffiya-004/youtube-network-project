@@ -1,0 +1,475 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;600&display=swap');
+
+/* ── Animations ── */
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 8px rgba(0, 229, 255, 0.2), 0 0 20px rgba(0, 229, 255, 0.05);
+    }
+
+    50% {
+        box-shadow: 0 0 16px rgba(0, 229, 255, 0.4), 0 0 40px rgba(0, 229, 255, 0.12);
+    }
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+@keyframes border-glow {
+
+    0%,
+    100% {
+        border-color: #00e5ff;
+    }
+
+    33% {
+        border-color: #d500f9;
+    }
+
+    66% {
+        border-color: #ff4081;
+    }
+}
+
+/* ── Root palette ── */
+:root {
+    --bg: #0a0c12;
+    --surface: #111422;
+    --border: #1e2235;
+    --accent: #00e5ff;
+    --accent2: #ff4081;
+    --accent3: #d500f9;
+    --green: #00e676;
+    --yellow: #ffea00;
+    --orange: #ff6d00;
+    --text: #e8ecf0;
+    --muted: #7a8194;
+    --card-bg: rgba(20, 23, 36, 0.85);
+    --glass: rgba(20, 23, 36, 0.6);
+}
+
+/* ── Base ── */
+html,
+body,
+[class*="css"] {
+    background-color: var(--bg) !important;
+    color: var(--text) !important;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Hide default Streamlit chrome ── */
+#MainMenu,
+footer,
+header {
+    visibility: hidden;
+}
+
+/* ── Sidebar ── */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0e1018 0%, #141830 50%, #0e1018 100%) !important;
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text) !important;
+}
+
+/* ── Metric cards (glassmorphism + glow) ── */
+div[data-testid="metric-container"] {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 229, 255, 0.15);
+    border-radius: 12px;
+    padding: 16px 20px;
+    animation: fade-in-up 0.5s ease-out both, glow-pulse 3s ease-in-out infinite;
+    transition: transform 0.25s ease, border-color 0.3s ease;
+}
+
+div[data-testid="metric-container"]:hover {
+    transform: translateY(-4px) scale(1.02);
+    border-color: var(--accent);
+}
+
+div[data-testid="metric-container"] label {
+    color: var(--muted) !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+div[data-testid="metric-container"] [data-testid="stMetricValue"] {
+    background: linear-gradient(135deg, #00e5ff, #d500f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-family: 'Space Mono', monospace;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* ── Buttons (gradient + glow) ── */
+.stButton>button {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.12), rgba(213, 0, 249, 0.12));
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.stButton>button:hover {
+    background: linear-gradient(135deg, #00e5ff, #d500f9);
+    color: var(--bg);
+    box-shadow: 0 0 24px rgba(0, 229, 255, 0.35), 0 0 48px rgba(213, 0, 249, 0.15);
+    transform: translateY(-2px);
+    border-color: transparent;
+}
+
+/* ── Expander (black bg, red text) ── */
+details {
+    background: #000000 !important;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    padding: 6px 14px;
+    transition: border-color 0.3s ease;
+}
+details summary,
+details summary * {
+    color: #ff1744 !important;
+    font-weight: 600;
+}
+
+details:hover {
+    border-color: #ff1744;
+}
+
+/* ── Selectbox / slider labels ── */
+.stSelectbox label,
+.stSlider label {
+    color: var(--muted) !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.stFileUploader label {
+    color: #ffffff !important;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ── Slider track colors ── */
+.stSlider [data-baseweb="slider"] [role="slider"] {
+    background: var(--accent) !important;
+}
+
+/* ── Divider ── */
+hr {
+    border-color: var(--border) !important;
+}
+
+/* ── Alert boxes ── */
+.stAlert {
+    border-radius: 8px;
+}
+
+/* ── Dataframe styling ── */
+.stDataFrame {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+/* ── Section title helper ── */
+.section-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 14px;
+}
+
+.section-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 16px;
+    background: linear-gradient(180deg, #00e5ff, #d500f9);
+    border-radius: 2px;
+}
+
+/* ── Big page header (animated gradient text) ── */
+.page-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    animation: fade-in-up 0.6s ease-out;
+}
+
+.page-header span {
+    background: linear-gradient(135deg, #00e5ff, #d500f9, #ff4081);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 4s ease infinite;
+}
+
+/* ── Description paragraph text ── */
+.page-desc {
+    color: #000000 !important;
+    font-size: 14px;
+    max-width: 680px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    animation: fade-in-up 0.8s ease-out;
+}
+
+.page-desc strong {
+    color: #000000 !important;
+}
+
+/* ── File uploader: label = white ── */
+.stFileUploader label,
+[data-testid="stFileUploader"] > label {
+    color: #ffffff !important;
+}
+
+/* ── File uploader: dropzone area (Very specific overrides) ── */
+[data-testid="stFileUploadDropzone"] {
+    background-color: #0e1117 !important;
+    border: 2px dashed #00e5ff !important;
+    border-radius: 12px !important;
+    min-height: 150px !important;
+}
+
+/* Ensure all text inside dropzone is white */
+[data-testid="stFileUploadDropzone"] * {
+    color: #ffffff !important;
+}
+
+[data-testid="stFileUploadDropzone"] p {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+}
+
+[data-testid="stFileUploadDropzone"] small {
+    color: #a0a0a0 !important;
+}
+
+/* ── File uploader: browse button = Dark Theme ── */
+[data-testid="stFileUploadDropzone"] button {
+    background-color: #1a1d2e !important;
+    border: 1px solid #00e5ff !important;
+    color: #ffffff !important;
+    padding: 10px 24px !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease !important;
+    text-transform: uppercase !important;
+    font-family: 'Space Mono', monospace !important;
+    font-size: 11px !important;
+    letter-spacing: 0.1em !important;
+}
+
+[data-testid="stFileUploadDropzone"] button:hover {
+    background-color: #00e5ff !important;
+    color: #0e1117 !important;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4) !important;
+}
+
+[data-testid="stFileUploadDropzone"] button * {
+    color: inherit !important;
+}
+
+[data-testid="stFileUploadDropzone"] button:hover {
+    background-color: #242835 !important;
+    border-color: #00e5ff !important;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+}
+
+/* ── File uploader: uploaded file name = white ── */
+[data-testid="stFileUploaderFile"] *,
+[data-testid="stFileUploaderFileName"],
+[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] span {
+    color: #ffffff !important;
+}
+
+/* ── Tag badge ── */
+.tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, rgba(255, 64, 129, 0.15), rgba(213, 0, 249, 0.15));
+    color: var(--accent2);
+    border: 1px solid rgba(255, 64, 129, 0.3);
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+    animation: fade-in-up 0.7s ease-out;
+}
+
+/* ── Info box (black bg, white text) ── */
+.info-box {
+    background: #000000;
+    border: 1px solid #333333;
+    border-left: 3px solid #00e5ff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #ffffff;
+    margin-top: 12px;
+    margin-bottom: 12px;
+    animation: fade-in-up 0.5s ease-out both;
+    transition: border-color 0.3s ease, transform 0.2s ease;
+}
+
+.info-box:hover {
+    transform: translateX(4px);
+}
+
+.info-box strong {
+    color: #ffffff;
+}
+
+.info-box em {
+    color: #00e5ff;
+}
+
+/* ── Sidebar brand glow ── */
+.sidebar-brand {
+    padding: 20px 0 10px 0;
+    animation: fade-in-up 0.5s ease-out;
+}
+
+.sidebar-brand .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #7a8194;
+    margin-bottom: 6px;
+}
+
+.sidebar-brand .title {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: #e8ecf0;
+    line-height: 1.3;
+}
+
+.sidebar-brand .title .accent {
+    background: linear-gradient(135deg, #00e5ff, #d500f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Neon divider ── */
+.neon-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #00e5ff, #d500f9, transparent);
+    border: none;
+    margin: 20px 0;
+    opacity: 0.5;
+}
+
+/* ── Stats grid cards ── */
+.stat-card {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 229, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    animation: fade-in-up 0.5s ease-out both;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 229, 255, 0.1);
+}
+
+.stat-card .value {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00e5ff, #d500f9);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-card .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+/* ── Footer ── */
+.sidebar-footer {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    color: #3d4459;
+    letter-spacing: 0.08em;
+    padding-top: 10px;
+}

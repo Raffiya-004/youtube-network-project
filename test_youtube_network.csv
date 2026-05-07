@@ -1,0 +1,31 @@
+source,target
+MrBeast,PewDiePie
+MrBeast,Markiplier
+MrBeast,Jacksepticeye
+PewDiePie,MrBeast
+PewDiePie,Marzia
+Markiplier,Jacksepticeye
+Jacksepticeye,Markiplier
+LinusTechTips,TechLinked
+LinusTechTips,ShortCircuit
+TechLinked,LinusTechTips
+ShortCircuit,LinusTechTips
+MKBHD,MrBeast
+MKBHD,LinusTechTips
+Veritasium,Mark Rober
+Mark Rober,Veritasium
+Mark Rober,MrBeast
+Sidemen,MrBeast
+Sidemen,PewDiePie
+VlogSquad,David Dobrik
+David Dobrik,VlogSquad
+David Dobrik,MrBeast
+Kurzgesagt,Veritasium
+Kurzgesagt,CGP Grey
+CGP Grey,Kurzgesagt
+CGP Grey,Brady Haran
+Brady Haran,CGP Grey
+Computerphile,Numberphile
+Numberphile,Computerphile
+3Blue1Brown,Numberphile
+3Blue1Brown,Kurzgesagt
